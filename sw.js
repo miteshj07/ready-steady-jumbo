@@ -1,7 +1,7 @@
 /* Keeps a copy of Ready Steady Jumbo on the device, so it opens at once and with no internet.
    The two pages (the app, and the games in play/) and everything they use are saved as one set for each release: an old page never meets new scripts, and a set with a file missing or out of date is never used.
    publish.sh fills in V, the sum of all those files. The pictures of the games are saved one by one, when the playground is first opened, and never change. */
-const V = 'b355c1e5', MINE = 'rsjumbo-', SET = MINE + V, PICS = MINE + 'pics';
+const V = '74d3023e', MINE = 'rsjumbo-', SET = MINE + V, PICS = MINE + 'pics';
 self.addEventListener('install', e => e.waitUntil(caches.open(SET).then(async c => {
   const get = async f => { const r = await fetch(f, { cache: 'reload' }); if (!r.ok) throw new Error(f); await c.put(f, r.clone()); return r.blob(); };
   const page = async dir => { const p = await get(dir || './'), list = [...(await p.text()).matchAll(/(?:src|href)="([\w-]+\.\w+)"/g)].map(m => dir + m[1]); return [p, ...await Promise.all(list.map(get))]; };
